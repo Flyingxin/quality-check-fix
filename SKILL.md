@@ -16,6 +16,7 @@ description: >-
 
 详细步骤：[01-workflow.md](./01-workflow.md)  
 用例写法：[02-case-generation.md](./02-case-generation.md) + [templates/test-case.md](./templates/test-case.md)  
+执行记录：[templates/execution-record.md](./templates/execution-record.md)（√/×/· 色标；禁止 results 下留跑测 json）  
 修复定位：[03-zentao-fix.md](./03-zentao-fix.md)  
 禅道 MCP：[04-zentao-mcp.md](./04-zentao-mcp.md)
 
@@ -33,7 +34,7 @@ description: >-
 4. **只自动跑 `可自动化=API`**；`半自动` / `手工` **不跑自动化**，进禅道且**必须标注**类型（见标题约定）。  
 5. **阻塞**：半自动/手工（或失败）若挡住其他用例 → 在**源用例与被挡用例**都写明阻塞关系；被挡用例状态=`阻塞`并**跳过**执行。  
 6. **自修**：允许改业务代码；默认禁止改鉴权/支付/迁移等路径（仓库可覆盖）；**最多 2～3 轮**；每轮修好必须重跑同一批目标用例。下轮开发自测时：曾因阻塞跳过、且阻塞源已「通过/已解决回写」的用例，**必须再跑一遍验证或继续修复后上传**。  
-7. **「绿」也写进 git**：通过态直接写在用例文档对应行/摘要上。  
+7. **「绿」也写进 git**：通过态直接写在用例文档与执行记录上；执行记录结果列色标为 **绿√ / 红× / 橙·**（见 execution-record 模板）。`results/` **只保留 Markdown**，禁止提交跑测原始 `.json`/`.log`。  
 8. **只更新不新建**：同一产品/模块/功能多次测试修复 → **就地更新**已有用例文档与 results；**禁止**再新建第二份设计稿（除非用户明确要求另存）。  
 9. **Commit 分离**：「修业务」与「回写用例状态/绿」至少不同 commit；按模块功能可多次 commit；**同一轮自动化修复共用同一分支**。  
 10. **Version**：推送前对照 `package.json` 的 `version` 按改动升版；**不**由 AI 打 git tag。  

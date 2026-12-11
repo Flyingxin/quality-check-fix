@@ -50,11 +50,13 @@ test-cases/
 ├── README.md                 # 可选：目录说明
 ├── cases/                    # 用例正文（设计稿）
 │   └── {产品}-{模块}-测试用例设计.md
-└── results/                  # 推进结果（与正文分开，便于 diff）
+└── results/                  # 仅 Markdown 执行记录（禁止提交跑测 .json/.log）
     └── {产品}-{模块}-执行记录.md
 ```
 
-3. 生成规范见 [02-case-generation.md](./02-case-generation.md) 与 [templates/test-case.md](./templates/test-case.md)。  
+3. 生成规范见 [02-case-generation.md](./02-case-generation.md)、[templates/test-case.md](./templates/test-case.md)；执行记录见 [templates/execution-record.md](./templates/execution-record.md)。  
+   - **结果色标**：通过 `<span style="color:#16a34a">√</span>`；失败 `<span style="color:#dc2626">×</span>`；待执行 `<span style="color:#ea580c">·</span>`。  
+   - 跑测中可本机临时写 json，**结束后删除**，不得留在 `test-cases/` 进 git。  
 4. **封面必须写清前置环境**（Base URL、账号、成功码等），使「通过」绑定环境，避免无上下文假绿。  
 5. 差分依据：相对测试分支上的当前代码与既有用例；结合 `package.json` 的 `version` 写入封面「版本」字段。用户点名模块/功能则只覆盖该范围。  
 6. **多次修复同一模块/功能**：只**就地更新**已有 `cases/` 与 `results/` 文档（增删改步骤、状态、阻塞关系、禅道单号）；**禁止**再新建一份平行设计稿。仅当目录中确实不存在对应稿时才新建。

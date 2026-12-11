@@ -29,7 +29,7 @@
 3. 不存在 → 新建：`{产品}-{模块或功能}-测试用例设计.md`。  
 4. 匹配到多份 → 列出路径请用户确认更新哪一份，禁止再平行新建。  
 5. 模板：[templates/test-case.md](./templates/test-case.md)。  
-6. 推进结果写入 `test-cases/results/`（摘要可在正文 §2，流水进 results）。
+6. 推进结果写入 `test-cases/results/*-执行记录.md`（色标与骨架见 [templates/execution-record.md](./templates/execution-record.md)）；**禁止**把跑测 `.json` 留在 `test-cases/`。
 
 ## 质量要求
 

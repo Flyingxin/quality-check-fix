@@ -1,29 +1,29 @@
-# quality-check-fix · Cursor 版
+# quality-check-fix · Codex 版
 
 在业务仓库中按 Git 变更维护用例、执行 API 自测与回归、修复可复现的问题，并在 Linear、禅道或本地记录进展。
 
 ## 安装
 
-本分支 `master` 的根目录就是完整的 Cursor Skill 包。将此版本单独安装到以下一个位置。
+本分支 `codex` 的根目录就是完整的 Codex Skill 包。将此版本单独安装到以下一个位置。
 
-- 个人使用　`~/.cursor/skills/quality-check-fix/`
-- 项目共用　`<业务仓库>/.cursor/skills/quality-check-fix/`
+- 个人使用　`~/.agents/skills/quality-check-fix/`
+- 项目共用　`<业务仓库>/.agents/skills/quality-check-fix/`
 
 在本仓库根目录用 PowerShell 导出已提交版本。目标已存在时先核对现有安装。按分支导出可避免源仓库切换分支时连带切换已安装的规则。
 
 ```powershell
-$skills = Join-Path $HOME '.cursor/skills'
+$skills = Join-Path $HOME '.agents/skills'
 $target = Join-Path $skills 'quality-check-fix'
 if (Test-Path -LiteralPath $target) { throw '目标已有安装，请先核对版本及本地修改。' }
 $archive = Join-Path ([IO.Path]::GetTempPath()) ("quality-check-fix-" + [guid]::NewGuid() + ".zip")
-git archive --format=zip --prefix=quality-check-fix/ --output=$archive master
-if ($LASTEXITCODE -ne 0) { throw '请确认本地存在 master 分支。' }
+git archive --format=zip --prefix=quality-check-fix/ --output=$archive codex
+if ($LASTEXITCODE -ne 0) { throw '请确认本地存在 codex 分支。' }
 Expand-Archive -LiteralPath $archive -DestinationPath $skills
 ```
 
-确认 `quality-check-fix/SKILL.md` 位于安装目录下，避免多嵌套一层。只保留一个可被当前客户端发现的同名安装。已有目录联接的用户可继续使用，但联接目标需固定在 `master` 分支。
+确认 `quality-check-fix/SKILL.md` 位于安装目录下，避免多嵌套一层。只保留一个可被当前客户端发现的同名安装。已有目录联接的用户可继续使用，但联接目标需固定在 `codex` 分支。
 
-在 Cursor 里打开业务项目，新建 Agent 对话并输入 `quality-check-fix 预览本次订单模块的增量回归范围`。 参见 [Cursor 技能说明](https://cursor.com/docs/context/skills)。
+在 Codex CLI 或 IDE 中打开业务项目，输入 `$quality-check-fix 预览本次订单模块的增量回归范围`。也可以通过 `/skills` 查找。桌面端可直接在对话中点名技能。`agents/openai.yaml` 提供显示名称和默认提示，使用本地模式时无需绑定外部工具。 参见 [Codex 技能说明](https://developers.openai.com/codex/skills/)。
 
 ## 常用请求
 

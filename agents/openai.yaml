@@ -1,0 +1,4 @@
+interface:
+  display_name: "Quality Check Fix · 自测修复"
+  short_description: "按 Git 变更维护用例、执行 API 回归并同步禅道或 Linear 工单"
+  default_prompt: "请用 $quality-check-fix 预览当前项目的增量回归范围、待复测项和所需权限，先不写入或执行测试。"

@@ -1,77 +1,61 @@
-# quality-check-fix
+# quality-check-fix · Cursor 版
 
-Cursor Agent Skill：在业务仓库上按 git 版本差分 **生成/更新测试用例 → 可自动化项自测自修 → 结果写回用例与禅道 → 推送修复分支**。
+在业务仓库中按 Git 变更维护用例、执行 API 自测与回归、修复可复现的问题，并在 Linear、禅道或本地记录进展。
 
-## 目录结构（Cursor 可识别）
+## 安装
 
-本目录即标准 skill 包（与 `~/.cursor/skills/<name>/` 同构）：
+本分支 `master` 的根目录就是完整的 Cursor Skill 包。将此版本单独安装到以下一个位置。
 
-```text
-quality-check-fix/
-├── SKILL.md                 # 入口（必有 YAML name/description）
-├── README.md
-├── 01-workflow.md
-├── 02-case-generation.md
-├── 03-zentao-fix.md
-├── 04-zentao-mcp.md
-└── templates/
-    ├── test-case.md
-    └── execution-record.md
-```
+- 个人使用　`~/.cursor/skills/quality-check-fix/`
+- 项目共用　`<业务仓库>/.cursor/skills/quality-check-fix/`
 
-| 安装位置 | 作用 |
-| --- | --- |
-| `~/.cursor/skills/quality-check-fix/` | 任意项目都能发现（推荐；本机已用目录联接指向本仓） |
-| `<仓库>/.cursor/skills/quality-check-fix/` | 仅该仓库工作区发现（`auto-dev-process` 下已联接） |
-
-不要再使用嵌套的 `skill项目/.cursor/skills/skill名/` 作为唯一布局——父仓打开时 Cursor 扫不到。
-
-### 手动安装（换机器时）
+在本仓库根目录用 PowerShell 导出已提交版本。目标已存在时先核对现有安装。按分支导出可避免源仓库切换分支时连带切换已安装的规则。
 
 ```powershell
-# 个人技能（全局）
-New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.cursor\skills" | Out-Null
-cmd /c mklink /J "%USERPROFILE%\.cursor\skills\quality-check-fix" "C:\userData\me\auto-dev-process\quality-check-fix"
-
-# 或直接复制
-# Copy-Item -Recurse quality-check-fix "$env:USERPROFILE\.cursor\skills\quality-check-fix"
+$skills = Join-Path $HOME '.cursor/skills'
+$target = Join-Path $skills 'quality-check-fix'
+if (Test-Path -LiteralPath $target) { throw '目标已有安装，请先核对版本及本地修改。' }
+$archive = Join-Path ([IO.Path]::GetTempPath()) ("quality-check-fix-" + [guid]::NewGuid() + ".zip")
+git archive --format=zip --prefix=quality-check-fix/ --output=$archive master
+if ($LASTEXITCODE -ne 0) { throw '请确认本地存在 master 分支。' }
+Expand-Archive -LiteralPath $archive -DestinationPath $skills
 ```
 
-装好后新开 Agent 对话即可；触发词见下。
+确认 `quality-check-fix/SKILL.md` 位于安装目录下，避免多嵌套一层。只保留一个可被当前客户端发现的同名安装。已有目录联接的用户可继续使用，但联接目标需固定在 `master` 分支。
 
-## 本地怎么用
+在 Cursor 里打开业务项目，新建 Agent 对话并输入 `quality-check-fix 预览本次订单模块的增量回归范围`。 参见 [Cursor 技能说明](https://cursor.com/docs/context/skills)。
 
-1. 打开 **Agent** 对话（任意业务仓或本仓均可，需已安装到 `~/.cursor/skills` 或当前仓 `.cursor/skills`）。  
-2. 尽量带上技能名，并给出前端（及需要时的后端）本地路径，例如：
+## 常用请求
 
-```text
-按 quality-check-fix：从测试分支切出自测，对订单模块生成/更新用例并自修
-```
+直接在业务仓库发起任务。能从当前目录、配置或工单确定的参数不必重复填写。
 
-```text
-quality-check-fix 同步禅道已解决单回测试用例，批量 id：123,456
-```
-
-常见触发词：`quality-check-fix`、`自测修复`、`生成更新用例并修复`、`同步禅道回用例`、`用例自修`。
-
-## 规范优先级
-
-1. **本技能新流程**（最高）  
-2. 本技能内嵌的禅道定位 / 用例生成摘录  
-3. 仓库内旧 quality-check / ZenTaoBugAssistant 文档  
-
-与旧规范冲突时，**一律以本技能为准**。
-
-## 依赖
-
-- 业务前端（用例目录落在前端根下 `test-cases/`，可改名但需用户确认）  
-- 可选后端路径（自修与契约对照）  
-- **禅道 MCP**（建单 / 读状态 / 回写）；缺失时提示用户安装，并可协助配置（见 `04-zentao-mcp.md`）
-
-## 产出约定（摘要）
-
-| 路径 | 规则 |
+| 需求 | 示例 |
 | --- | --- |
-| `test-cases/cases/*.md` | 用例设计稿；同模块只更新不新建 |
-| `test-cases/results/*-执行记录.md` | 推进结果；通过绿 √ / 失败红 × / 待执行橙 · |
-| `test-cases/results/*.json` 等 | **禁止**提交；跑测临时文件用完即删 |
+| 全程自测自修 | `quality-check-fix 从 test 分支自测自修订单模块，向 Linear 的 DEV 团队提交确认的缺陷，先不推送` |
+| 仅设计 | `quality-check-fix 只更新库存用例，跳过盘点页面` |
+| 仅执行 | `quality-check-fix 只跑订单 API，记录结果，不改业务` |
+| 工单驱动 | `quality-check-fix 修复 Linear DEV-128，补回归用例，先给执行计划` |
+| 批量同步 | `quality-check-fix 同步禅道已解决单 123、456 回用例` 或 `quality-check-fix 同步 Linear DEV-128、DEV-129 到用例` |
+| 增量回归 | `quality-check-fix 从上次完整测试起回归订单模块，包括已解除阻塞的用例，使用 local` |
+
+只想查看范围和预计动作时加 `dry-run`。预览不会启动测试或写入。修复、提交、推送、评论、修改远端状态分别遵循实际授权。自动化只跑未被阻塞的 API，修复最多 3 轮，业务与用例分开提交，不自动合并或打 tag。
+
+## 业务项目配置
+
+无需配置即可使用。希望复用项目约定时，在**业务仓库**根目录按需放置 [quality-check.config.yaml](./examples/quality-check.config.yaml)，只保留本项目需要的字段。详见 [配置规则](./08-project-config.md)。不需要额外常驻服务或框架。
+
+- [Linear](./06-linear.md) 与 [禅道](./05-zentao.md) 平级。默认单平台，显式要求才双平台。使用实际连接的工具，缺少写权限时可以同步或准备草稿。
+- `local` 只保留本地记录。无需连接器也可以设计、测试、修复和回归。
+- 测试环境和身份通过已有测试工具或本地环境变量提供。配置、用例、工单和 Git 只记录变量名、环境别名与角色。
+
+## 产物
+
+| 默认位置 | 内容 |
+| --- | --- |
+| `test-cases/cases/{产品}-{模块}-测试用例设计.md` | 用例、状态、阻塞关系及关联工单，兼容旧「禅道单号」列 |
+| `test-cases/results/{产品}-{模块}-执行记录.md` | 实测证据、版本与基线、修复轮次及工单变更，不提交原始日志或 JSON |
+| 对话中的 [质量报告](./templates/quality-report.md) | 最终实测通过率、原阻塞复验、未验证项和交付情况 |
+
+同一模块重复执行时更新原文档。工单完成后先待复测，所有阻塞原因都解除后才能执行下游。只有实际验证才能标绿。只改用例或文档不升级业务版本。
+
+维护时从 [SKILL.md](./SKILL.md) 查看模式与引用。核心流程见 [主工作流](./01-workflow.md)、[增量分析](./07-git-diff.md) 和 [工单管理](./04-issue-management.md)。

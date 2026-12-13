@@ -1,0 +1,25 @@
+# 可选示例，按业务仓库实际情况删改。只填写环境变量名。
+project: 订单系统
+repositories:
+  frontend: .
+  backend: ../order-service
+git:
+  baseBranch: test
+  autoPush: false
+tracker:
+  provider: linear  # linear | zentao | local
+  linear:
+    team: DEV
+    project: 订单系统
+  zentao:
+    productId: 12
+testing:
+  caseDirectory: test-cases
+  maxFixRounds: 3
+  baseUrlEnv: TEST_BASE_URL
+  tokenEnv: TEST_API_TOKEN
+repair:
+  denyPaths:
+    - auth/
+    - payment/
+    - migrations/

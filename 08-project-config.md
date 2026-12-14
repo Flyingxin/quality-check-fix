@@ -14,8 +14,9 @@
 | `repositories.frontend` / `repositories.backend` | 前端为默认文档根，后端按需。仅后端场景先明确用例落点。解析真实路径，越出已指定工作区的仓库须先核对 |
 | `git.baseBranch` | 自修的测试分支，无法确认则问。与增量比较用的历史 SHA 分开 |
 | `git.autoPush` | 布尔值，默认 false。true 仅表示在交付计划中包含推送，仍需本轮授权。用户明确要求推送时可覆盖默认值 |
-| `tracker.provider` | `linear`、`zentao` 或 `local`。从明确单号、链接识别回写目标。新建无默认时先问平台，本地任务不必问 |
+| `tracker.provider` | `zentao`、`linear` 或 `local`。从明确单号、链接识别回写目标。无默认值且需选择时按 [平台选项](./04-issue-management.md) 展示禅道（开源版 22.5+）和 Linear。本地任务不必问 |
 | `tracker.linear.team` / `tracker.linear.project` | 建单需唯一团队，项目可选。多个工作区同名时用链接或 ID 确认 |
+| `tracker.zentao.baseUrl` | 可选的禅道网站根地址，保留实际部署子路径。仅接受无凭据、无查询参数和片段的 HTTP(S) 地址。不能填 MCP 的 `/start` 或 `/mcp` 地址。省略时按 [禅道接入](./05-zentao.md) 检测 |
 | `tracker.zentao.productId` | 建单目标产品，也可由用户指定产品名并解析为唯一 ID |
 | `testing.caseDirectory` | 相对文档根，默认 `test-cases`。解析实际路径，拒绝越界、覆盖仓库根或无关文件 |
 | `testing.maxFixRounds` | 1～3 的整数，默认 3。只计实际改动后回归的轮次 |
@@ -25,7 +26,7 @@
 ## 按模式取最少信息
 
 - `generate` 需要源码、范围和文档根。`test` / `regression` 需要用例与可核验的测试目标，涉及差分再取源码。无关平台、后端路径或推送权限无需询问。
-- `sync` 只需用例根、工单来源和明确的单号或查询范围。已有单号可直接查，不要求切分支、提供 API 环境或新建目标。
+- `sync` 只需用例根、工单来源和明确的单号或查询范围。核实原实例后查单，不要求切分支、提供业务 API 环境或新建目标。
 - `full` / `fix` 需确认实际改动仓库、角色范围与测试分支。工单驱动先读详情再确定受影响层，缺少某层时继续可独立的部分。
 - 只有需要创建工单时才补产品或团队。环境不全时先设计、分析或记录待确认，禁止臆造执行结果。
 

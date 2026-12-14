@@ -40,11 +40,22 @@ Expand-Archive -LiteralPath $archive -DestinationPath $skills
 
 只想查看范围和预计动作时加 `dry-run`。预览不会启动测试或写入。修复、提交、推送、评论、修改远端状态分别遵循实际授权。自动化只跑未被阻塞的 API，修复最多 3 轮，业务与用例分开提交，不自动合并或打 tag。
 
+## 选择工单平台
+
+未指定平台且需要处理工单时，Agent 会提供两个选项。也可以在请求中直接指定。
+
+- **[禅道（开源版 22.5+）](./05-zentao.md)**　优先复用已有网站。没有网站时，Agent 会在使用者本机检查 Docker Desktop，缺失时先安装、配置并启动，再部署禅道开源版 22.7。网站默认使用 `http://127.0.0.1:18080/`，数据保存在命名卷 `quality-check-fix-zentao-data`。此单容器方案用于本地测试。
+- **[Linear](./06-linear.md)**　使用现有连接器或 MCP，无需 Docker。
+
+例如，`quality-check-fix 自测订单模块，使用禅道，我没有现成网站`。Agent 按 [本机安装流程](./09-docker-desktop.md) 操作。系统提权、许可确认或重启需要本人操作时，会说明如何继续。安装或更新 Skill 本身不会触发软件安装。已有站点可填写 `tracker.zentao.baseUrl`。仅缺 MCP、登录失败或站点暂时不可达时不会新建空站。
+
+首次启动如出现安装向导，请在本机浏览器完成初始化。网站和 MCP 分别验证，按 [禅道官方接入教程](https://www.zentao.net/download/mcp-86887.html) 在客户端完成授权。仅预览、同步历史工单或使用 `local` 不会新建站点。
+
 ## 业务项目配置
 
-无需配置即可使用。希望复用项目约定时，在**业务仓库**根目录按需放置 [quality-check.config.yaml](./examples/quality-check.config.yaml)，只保留本项目需要的字段。详见 [配置规则](./08-project-config.md)。不需要额外常驻服务或框架。
+无需配置即可使用。希望复用项目约定时，在**业务仓库**根目录按需放置 [quality-check.config.yaml](./examples/quality-check.config.yaml)，只保留本项目需要的字段。详见 [配置规则](./08-project-config.md)。
 
-- [Linear](./06-linear.md) 与 [禅道](./05-zentao.md) 平级。默认单平台，显式要求才双平台。使用实际连接的工具，缺少写权限时可以同步或准备草稿。
+- 默认单平台，显式要求才双平台。缺少写权限时可以同步或准备草稿。
 - `local` 只保留本地记录。无需连接器也可以设计、测试、修复和回归。
 - 测试环境和身份通过已有测试工具或本地环境变量提供。配置、用例、工单和 Git 只记录变量名、环境别名与角色。
 

@@ -7,11 +7,13 @@ git:
   baseBranch: test
   autoPush: false
 tracker:
-  provider: linear  # linear | zentao | local
+  # 省略 provider 时按需选择禅道（开源版 22.5+）或 Linear。也可指定 local。
+  # provider: zentao
   linear:
     team: DEV
     project: 订单系统
   zentao:
+    # baseUrl: https://zentao.example.com/zentao/  # 已有网站的真实地址，不含凭据
     productId: 12
 testing:
   caseDirectory: test-cases

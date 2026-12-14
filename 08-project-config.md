@@ -16,7 +16,7 @@
 | `git.autoPush` | 布尔值，默认 false。true 仅表示在交付计划中包含推送，仍需本轮授权。用户明确要求推送时可覆盖默认值 |
 | `tracker.provider` | `zentao`、`linear` 或 `local`。从明确单号、链接识别回写目标。无默认值且需选择时按 [平台选项](./04-issue-management.md) 展示禅道（开源版 22.5+）和 Linear。本地任务不必问 |
 | `tracker.linear.team` / `tracker.linear.project` | 建单需唯一团队，项目可选。多个工作区同名时用链接或 ID 确认 |
-| `tracker.zentao.baseUrl` | 可选的禅道网站根地址，保留实际部署子路径。仅接受无凭据、无查询参数和片段的 HTTP(S) 地址。不能填 MCP 的 `/start` 或 `/mcp` 地址。省略时按 [禅道接入](./05-zentao.md) 检测 |
+| `tracker.zentao.baseUrl` | 可选的禅道网站根地址，保留实际部署子路径。仅接受无凭据、无查询参数和片段的 HTTP(S) 地址。不能填 MCP 的 `/start` 或 `/mcp` 地址。省略时按 [禅道接入](./05-zentao.md) 提示填写。配置或输入后都要检测 |
 | `tracker.zentao.productId` | 建单目标产品，也可由用户指定产品名并解析为唯一 ID |
 | `testing.caseDirectory` | 相对文档根，默认 `test-cases`。解析实际路径，拒绝越界、覆盖仓库根或无关文件 |
 | `testing.maxFixRounds` | 1～3 的整数，默认 3。只计实际改动后回归的轮次 |

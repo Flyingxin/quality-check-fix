@@ -47,7 +47,9 @@ Expand-Archive -LiteralPath $archive -DestinationPath $skills
 - **[禅道（开源版 22.5+）](./05-zentao.md)**　优先复用已有网站。没有网站时，Agent 会在使用者本机检查 Docker Desktop，缺失时先安装、配置并启动，再部署禅道开源版 22.7。网站默认使用 `http://127.0.0.1:18080/`，数据保存在命名卷 `quality-check-fix-zentao-data`。此单容器方案用于本地测试。
 - **[Linear](./06-linear.md)**　使用现有连接器或 MCP，无需 Docker。
 
-例如，`quality-check-fix 自测订单模块，使用禅道，我没有现成网站`。Agent 按 [本机安装流程](./09-docker-desktop.md) 操作。系统提权、许可确认或重启需要本人操作时，会说明如何继续。安装或更新 Skill 本身不会触发软件安装。已有站点可填写 `tracker.zentao.baseUrl`。仅缺 MCP、登录失败或站点暂时不可达时不会新建空站。
+选择禅道后，按提示填写网站根网址，例如 `https://zentao.example.com/zentao/`。已提供网址或配置 `tracker.zentao.baseUrl` 时直接检测。Agent 会逐项报告连通性、禅道版本、MCP 和工单权限。按 [官方兼容要求](https://www.zentao.net/download/mcp-86887.html) 分别核对开源版 22.5+、企业版 13.5+、旗舰版 8.5+、IPD 版 5.5+。
+
+只有明确选择「没有网站，在本机部署」才进入 [本机安装流程](./09-docker-desktop.md)。网址留空、检测失败或未授权不会触发部署。系统提权、许可确认或重启需要本人操作时，Agent 会说明如何继续。
 
 首次启动如出现安装向导，请在本机浏览器完成初始化。网站和 MCP 分别验证，按 [禅道官方接入教程](https://www.zentao.net/download/mcp-86887.html) 在客户端完成授权。仅预览、同步历史工单或使用 `local` 不会新建站点。
 
